@@ -20,6 +20,9 @@ function renderSingleFrame(frameIndex) {
 
     let block = globalBlocksCache[frameIndex];
 
+    const tunerEl = document.getElementById("tunerChip");
+    if (tunerEl) tunerEl.textContent = block.tuner;
+
     const freqEl = document.getElementById("tunedFreqVal");
     if (freqEl) freqEl.textContent = block.tunedFreq;
 

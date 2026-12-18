@@ -48,6 +48,7 @@ async function loadAndPlotData(forceReload = false) {
                     const logData = logFreqMap.get(currentTimestamp);
 
                     parsedBlocks.push({
+                        tuner: logData?.tuner ?? "Unknown",
                         time: currentTimestamp,
                         timestamp: currentTimestamp,
                         tunedFreq: logData?.tunedFreq ?? "N/A",
@@ -95,6 +96,7 @@ async function loadAndPlotData(forceReload = false) {
             const logData = logFreqMap.get(currentTimestamp);
 
             parsedBlocks.push({
+                tuner: logData?.tuner ?? "Unknown",
                 time: currentTimestamp,
                 timestamp: currentTimestamp,
                 tunedFreq: logData?.tunedFreq ?? "N/A",

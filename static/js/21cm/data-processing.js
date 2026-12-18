@@ -9,9 +9,18 @@ async function fetchAndParseScanLog(dateParts) {
 
         let pendingFreq = null;
         let pendingIntegration = null;
+        let pendingTuner = "Unknown";
 
         for (let line of logText.split("\n")) {
             line = line.trim();
+
+
+            if (line.includes("Found ") && line.includes("tuner")) {
+                const tunerMatch = line.match(/Found\s+(.+?)\s+tuner/i);
+                if (tunerMatch) {
+                    pendingTuner = tunerMatch[1].trim();
+                }
+            }
 
             if (line.includes("Device tuned to:")) {
                 const match = line.match(/Device tuned to:\s*(\d+)\s*Hz/i);
@@ -35,10 +44,12 @@ async function fetchAndParseScanLog(dateParts) {
                 if (timeMatch) {
                     logMetricsMap.set(timeMatch[1].trim(), {
                         tunedFreq: pendingFreq || "N/A",
-                        integrationTime: pendingIntegration || "N/A"
+                        integrationTime: pendingIntegration || "N/A",
+                        tuner: pendingTuner,
                     });
                 }
             }
+
         }
     } catch (err) {
         displayGlobalError("Error", err.message);
