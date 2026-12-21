@@ -77,6 +77,39 @@ async function fetchAndParseScanLog(dateParts) {
 //     return cleanedArray;
 // }
 
+let smaBuffer = [];
+
+function smoothSliding(data, windowSize = 7) {
+    const n = data.length;
+    if (n === 0 || windowSize <= 1) return data;
+
+    if (smaBuffer.length !== n) {
+        smaBuffer = new Array(n);
+    }
+
+    const half = windowSize >> 1;
+    const invWindow = 1 / windowSize;
+    let sum = 0;
+
+    for (let i = 0; i < half && i < n; i++) {
+        sum += data[i];
+    }
+
+    for (let i = 0; i < n; i++) {
+        const right = i + half;
+        if (right < n) sum += data[right];
+
+        const left = i - half - 1;
+        if (left >= 0) sum -= data[left];
+
+        const count = Math.min(n - 1, right) - Math.max(0, i - half) + 1;
+        smaBuffer[i] = count === windowSize ? sum * invWindow : sum / count;
+    }
+
+    return smaBuffer;
+}
+
+
 function cleanSpikesFilter(data) {
     const n = data.length;
     if (n < 7) return [...data];
@@ -207,7 +240,7 @@ function cleanSpikesFilter(data) {
         i = end + 1;
     }
 
-    return cleaned;
+    return smoothSliding(cleaned);
 }
 
 
