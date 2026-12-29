@@ -730,3 +730,20 @@ Moving to tomorrow's nested calendar directory...
 [2026-12-28 00:01:14 UTC] 📦 Archived 2026-12-27: cropped=2.4M (Git), full_backup=14M (local)
 [2026-12-28 00:01:14 UTC] 📦 Archived 2026-12-27: cropped=2.4M (Git), full_backup=14M (local)
 Committing full day's data and local directory changes for 2026-12-27...
+[main d8d3e70] Auto daily spectrum upload and updates: 2026-12-27
+ 3 files changed, 13 insertions(+)
+ create mode 100644 data/2026/12/27/hydrogen.dat.gz
+ create mode 100644 data/2026/12/27/scan.log.gz
+ssh: Could not resolve hostname github.com: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[2026-12-28 00:01:34 UTC] ⚠️ Git push timed out or failed at midnight. Will retry next cycle.
+[2026-12-28 00:01:34 UTC] ⚠️ Git push timed out or failed at midnight. Will retry next cycle.
+Moving to tomorrow's nested calendar directory...
+🛰️ Initiating core background logging loop for 2026-12-28...
+🔔 Midnight reached! Archiving & compressing data for 2026-12-28...
+[2026-12-29 00:01:08 UTC] 📦 Archived 2026-12-28: cropped=2.4M (Git), full_backup=14M (local)
+[2026-12-29 00:01:08 UTC] 📦 Archived 2026-12-28: cropped=2.4M (Git), full_backup=14M (local)
+Committing full day's data and local directory changes for 2026-12-28...
